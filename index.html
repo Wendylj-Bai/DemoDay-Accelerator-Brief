@@ -122,6 +122,16 @@
       gap: 24px;
     }
 
+    .nav-items {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-toggle {
+      display: none;
+    }
+
     .nav-links a.nav-item {
       font-size: 0.9rem;
       font-weight: 500;
@@ -1252,8 +1262,53 @@
         min-height: 68px;
         padding-block: 10px;
       }
-      .nav-links a.nav-item {
+      html {
+        scroll-padding-top: 104px;
+      }
+      .nav-links {
+        gap: 8px;
+      }
+      .nav-toggle {
+        display: inline-grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 1px solid var(--border-med);
+        border-radius: 10px;
+        background: var(--bg-surface);
+        color: var(--text-primary);
+        cursor: pointer;
+      }
+      .nav-items {
         display: none;
+        position: absolute;
+        top: 100%;
+        inset-inline: 16px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        max-height: 65vh;
+        overflow-y: auto;
+        padding: 6px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-med);
+        border-radius: 12px;
+        box-shadow: var(--shadow-card);
+      }
+      .nav-toggle[aria-expanded="true"] + .nav-items {
+        display: flex;
+      }
+      .nav-links a.nav-item {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 8px 12px;
+        border-radius: 6px;
+      }
+      .nav-links a.nav-item:focus-visible,
+      .nav-links a.nav-item:hover {
+        background: var(--bg-canvas);
       }
       .kpi-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1292,6 +1347,9 @@
         padding: 2px 7px;
         font-size: 0.6875rem;
         line-height: 1.35;
+      }
+      .nav-launch-prefix {
+        display: none;
       }
       .nav-links .btn {
         min-height: 44px;
@@ -1340,13 +1398,20 @@
       </div>
 
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#crisis" class="nav-item">The Crisis</a>
-        <a href="#workflow" class="nav-item">Workflow</a>
-        <a href="#guardrails" class="nav-item">Guardrails</a>
-        <a href="#comparison" class="nav-item">Comparison</a>
-        <a href="#economics" class="nav-item">Unit Economics</a>
-        <a href="https://carenote.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-          Launch Live App →
+        <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="brief-nav-items">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <div id="brief-nav-items" class="nav-items">
+          <a href="#crisis" class="nav-item">The Crisis</a>
+          <a href="#workflow" class="nav-item">Workflow</a>
+          <a href="#guardrails" class="nav-item">Guardrails</a>
+          <a href="#comparison" class="nav-item">Comparison</a>
+          <a href="#economics" class="nav-item">Unit Economics</a>
+        </div>
+        <a href="https://carenote.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" aria-label="Launch Live App">
+          <span><span class="nav-launch-prefix">Launch </span>Live App →</span>
         </a>
       </nav>
     </div>
@@ -2128,6 +2193,31 @@
       document.getElementById('roiCloudCogs').textContent = 'Est. cloud COGS: ~$' + cogs.toLocaleString() + ' / mo';
       document.getElementById('roiAnnualArr').textContent = '$' + arr.toLocaleString();
     }
+
+    const navToggle = document.querySelector('.nav-toggle');
+    const navItems = document.getElementById('brief-nav-items');
+
+    function closeBriefMenu() {
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!isOpen));
+    });
+    navItems.addEventListener('click', (event) => {
+      if (event.target.closest('a')) closeBriefMenu();
+    });
+    document.addEventListener('click', (event) => {
+      if (!navItems.contains(event.target) && !navToggle.contains(event.target)) closeBriefMenu();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
+        closeBriefMenu();
+        navToggle.focus();
+      }
+    });
+    window.matchMedia('(max-width: 980px)').addEventListener('change', closeBriefMenu);
 
     document.addEventListener('DOMContentLoaded', function() {
       const slider = document.getElementById('nurseCountSlider');
