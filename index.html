@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CareNote AI — Speak Once at the Bedside. Chart Once for Medicare.</title>
+  <title>CareNote AI — Hospice Visit Notes and Follow-Up</title>
   <meta name="description" content="Ambient, multilingual bedside voice-to-structured-chart assistant built for U.S. hospice and home-health nurses." />
   <style>
     :root {
@@ -1316,9 +1316,9 @@
     <section class="hero">
       <div class="container hero-inner">
         <div class="hero-eyebrow">U.S. HOSPICE &amp; HOME-HEALTH WORKFLOW AUTOMATION</div>
-        <h1>Speak Once at the Bedside.<br />Chart Once for Medicare.</h1>
+        <h1>Finish today’s visit note. See where the last nurse left off.</h1>
         <p class="hero-sub">
-          CareNote AI is an ambient, multilingual bedside voice-to-structured-chart assistant for U.S. hospice and home-health nurses. Whether capturing a bedside visit or transcribing a Q&amp;A session alongside a qualified human interpreter in Spanish, Tagalog, Bisaya, Mandarin, Romanian, or mixed Spanglish/Taglish, CareNote translates and polishes observations into structured EHR fields, source-tagged English narratives, and neutral VERIFY completeness checks.
+          CareNote AI gives hospice nurses one standalone workspace to draft, edit, and approve visit notes, review visit history, and track pending supply and refill requests. Agencies can adopt it alongside their existing EHR. The nurse reviews the draft, and the agency’s EHR holds the official chart.
         </p>
 
         <div class="hero-actions">
@@ -1326,14 +1326,14 @@
             Launch Live Prototype (carenote.streamlit.app) →
           </a>
           <a href="#sandbox" class="btn btn-secondary btn-lg">
-            Try Sample Taglish Dictation ↓
+            Try a Dictation Sample ↓
           </a>
         </div>
 
         <div class="trust-strip">
           <div class="trust-badge"><span class="check">✓</span> 100% Human-in-the-Loop (Non-Diagnostic)</div>
-          <div class="trust-badge"><span class="check">✓</span> Line-Level Verbatim Audio Traceability</div>
-          <div class="trust-badge"><span class="check">✓</span> Validated with CA Hospice Operators</div>
+          <div class="trust-badge"><span class="check">✓</span> Source-tagged draft documentation</div>
+          <div class="trust-badge"><span class="check">✓</span> Informed by hospice interviews and firsthand workflow observation</div>
         </div>
       </div>
     </section>
@@ -1550,7 +1550,7 @@
               </div>
               <div class="flow-item">
                 <span class="flow-step-tag">Step 2</span>
-                <p>AI maps observations into structured intake/routine fields + extracts a separate <strong>Supply &amp; Med Refill Queue</strong> + updates the <strong>30-Second Shift Handover View</strong>.</p>
+                <p>CareNote drafts intake fields for review. Visit history and open supply or refill requests help the covering nurse see what still needs follow-up.</p>
               </div>
               <div class="flow-item">
                 <span class="flow-step-tag">Step 3</span>
@@ -1604,7 +1604,7 @@
             </div>
             <div>
               <h3>Human Interpreter Companion (ACA §1557)</h3>
-              <p>Never replaces qualified human medical interpreters. Works beside the nurse and human interpreter to transcribe multilingual Q&amp;A sessions into polished, source-tagged English charts—saving documentation hours while preserving full regulatory compliance.</p>
+              <p>CareNote supports English and multilingual visits. A qualified interpreter handles the interpreted conversation and can review translated passages. The nurse approves the final note.</p>
             </div>
           </div>
 
@@ -1613,8 +1613,8 @@
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             </div>
             <div>
-              <h3>HIPAA-Ready Multi-Tenant Posture</h3>
-              <p>Designed for isolated tenant data boundaries, zero-data-retention inference, role-based access, and signed Business Associate Agreements (BAAs).</p>
+              <h3>Synthetic-Data Demo</h3>
+              <p>This demo uses synthetic records. Any real-patient deployment would require agency review of data access, storage, and vendor agreements.</p>
             </div>
           </div>
         </div>
@@ -1657,12 +1657,12 @@
             <tbody>
               <tr>
                 <td class="cell-criterion">Multilingual &amp; Interpreter Q&amp;A</td>
-                <td class="cell-competitor">English-centric (plus basic Spanish); breaks down on Tagalog, Bisaya, Mandarin, Romanian, and code-switching.</td>
+                <td class="cell-competitor">Language coverage varies by product and workflow.</td>
                 <td class="cell-competitor">Desktop text forms; nurses still manually translate bedside Q&amp;A into English.</td>
                 <td class="cell-carenote">
                   <div class="cn-cell-flex">
                     <span class="cn-cell-check" aria-hidden="true">✓</span>
-                    <span>Universal multilingual engine (Spanish, Tagalog, Bisaya, Mandarin, Romanian, Spanglish/Taglish) + interpreter Q&amp;A capture.</span>
+                    <span>English and multilingual visit-note drafting, including Taglish and Spanish/Spanglish examples and support for interpreter-assisted recaps.</span>
                   </div>
                 </td>
               </tr>
@@ -1684,7 +1684,7 @@
                 <td class="cell-carenote">
                   <div class="cn-cell-flex">
                     <span class="cn-cell-check" aria-hidden="true">✓</span>
-                    <span>Mobile-first bedside capture + automated Supply/Med Refill Queue + 30-second Longitudinal Shift Handover.</span>
+                    <span>Bedside drafting, prior-visit history, and tracking for supplies and refill requests.</span>
                   </div>
                 </td>
               </tr>
@@ -1731,11 +1731,11 @@
               <div class="econ-val">~$183 / month<span>Per 30-nurse agency cohort</span></div>
             </div>
             <div class="econ-metric-row">
-              <span class="econ-label">Software Gross Margin</span>
-              <div class="econ-val" style="color: var(--mint-text);">~95.5%<span>Turnkey multi-tenant architecture</span></div>
+              <span class="econ-label">Modeled Software Gross Margin</span>
+              <div class="econ-val" style="color: var(--mint-text);">~95.5%<span>Modeled estimate</span></div>
             </div>
             <div class="econ-metric-row">
-              <span class="econ-label">Year-1 Target (10 Facilities / 300 RNs)</span>
+              <span class="econ-label">Illustrative Year-1 Target (10 Facilities / 300 RNs)</span>
               <div class="econ-val" style="color: var(--brand-navy);">$486,000 ARR<span>~$137,628 Year-1 net profit</span></div>
             </div>
           </div>
@@ -1852,7 +1852,7 @@
               <span class="eyebrow" style="margin-bottom: 6px;">Interactive Multilingual Demo Prompts</span>
               <h3 style="font-size: 1.25rem; font-weight: 800;">Copy Sample Multilingual Bedside Dictation</h3>
               <p style="font-size: 0.88rem; color: var(--text-secondary);">
-                Switch between Taglish and Spanish/Spanglish synthetic dictations, copy the active sample, and paste it into the live Streamlit app.
+                Choose a synthetic Taglish or Spanish/Spanglish sample. The examples below illustrate what a nurse would review. Copy the text to try it in the Streamlit demo workspace.
               </p>
             </div>
             <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
@@ -1871,15 +1871,15 @@
           </div>
 
           <div id="sampleDictationText" class="sample-quote-box">
-            "Visited synthetic patient Maria Santos at home. Daughter reports poor appetite today, only took half a cup of lugaw, pero walang shortness of breath. Pain is 6 out of 10 on lower back, though patient currently appears comfortable resting in bed. Vitals: BP 118/76, HR 82, O2 sat 96% on room air. Also running low on adult briefs and liquid morphine—please reorder before Friday."
+            "Visited synthetic Test Patient 1 at home. Daughter reports poor appetite today, only took half a cup of lugaw, pero walang shortness of breath. Pain is 6 out of 10 on lower back, though patient currently appears comfortable resting in bed. Vitals: BP 118/76, HR 82, O2 sat 96% on room air. Also running low on adult briefs and liquid morphine—please reorder before Friday."
           </div>
 
           <div id="sampleExtractionPreview" class="extraction-preview">
             <span class="extract-chip">✓ Taglish → English Translation</span>
             <span class="extract-chip">✓ Vitals: BP 118/76, HR 82, O2 96%</span>
-            <span class="extract-chip">✓ Appetite: &lt;50% (Half cup lugaw)</span>
-            <span class="extract-chip verify">VERIFY: Pain 6/10 vs. "appears comfortable"</span>
-            <span class="extract-chip">✓ Refill Queue: Adult briefs &amp; liquid morphine</span>
+            <span class="extract-chip">Reported intake: Half a cup of lugaw</span>
+            <span class="extract-chip">Reported pain: 6/10. Appeared comfortable.</span>
+            <span class="extract-chip">Reported follow-up: Adult briefs &amp; liquid morphine</span>
           </div>
         </div>
 
@@ -1969,23 +1969,23 @@
 
     const SAMPLE_DICTATIONS = {
       taglish: {
-        text: '"Visited synthetic patient Maria Santos at home. Daughter reports poor appetite today, only took half a cup of lugaw, pero walang shortness of breath. Pain is 6 out of 10 on lower back, though patient currently appears comfortable resting in bed. Vitals: BP 118/76, HR 82, O2 sat 96% on room air. Also running low on adult briefs and liquid morphine—please reorder before Friday."',
+        text: '"Visited synthetic Test Patient 1 at home. Daughter reports poor appetite today, only took half a cup of lugaw, pero walang shortness of breath. Pain is 6 out of 10 on lower back, though patient currently appears comfortable resting in bed. Vitals: BP 118/76, HR 82, O2 sat 96% on room air. Also running low on adult briefs and liquid morphine—please reorder before Friday."',
         chips: [
           { label: '✓ Taglish → English Translation', verify: false },
           { label: '✓ Vitals: BP 118/76, HR 82, O2 96%', verify: false },
-          { label: '✓ Appetite: <50% (Half cup lugaw)', verify: false },
-          { label: 'VERIFY: Pain 6/10 vs. "appears comfortable"', verify: true },
-          { label: '✓ Refill Queue: Adult briefs & liquid morphine', verify: false }
+          { label: 'Reported intake: Half a cup of lugaw', verify: false },
+          { label: 'Reported pain: 6/10. Appeared comfortable.', verify: false },
+          { label: 'Reported follow-up: Adult briefs & liquid morphine', verify: false }
         ]
       },
       spanish: {
-        text: '"Visited synthetic patient Carlos Mendoza with phone interpreter present. Wife states he had mucho cansancio and ate only 25% of breakfast, pero sin dificultad para respirar. Patient reports knee pain 7 out of 10, although he appears calm and resting comfortably. Vitals: BP 124/78, HR 84, O2 sat 95% on room air. Family needs refill of oxygen tubing and comfort pack meds before the weekend."',
+        text: '"Visited synthetic Test Patient 1 with phone interpreter present. Wife states he had mucho cansancio and ate only 25% of breakfast, pero sin dificultad para respirar. Patient reports knee pain 7 out of 10, although he appears calm and resting comfortably. Vitals: BP 124/78, HR 84, O2 sat 95% on room air. Family needs refill of oxygen tubing and comfort pack meds before the weekend."',
         chips: [
           { label: '✓ Spanglish + Interpreter Q&A → English', verify: false },
           { label: '✓ Vitals: BP 124/78, HR 84, O2 95%', verify: false },
           { label: '✓ Appetite: 25% of breakfast + fatigue', verify: false },
-          { label: 'VERIFY: Pain 7/10 vs. "resting comfortably"', verify: true },
-          { label: '✓ Refill Queue: Oxygen tubing & comfort pack meds', verify: false }
+          { label: 'Reported pain: 7/10. Rested comfortably.', verify: false },
+          { label: 'Reported follow-up: Oxygen tubing & comfort pack meds', verify: false }
         ]
       }
     };
