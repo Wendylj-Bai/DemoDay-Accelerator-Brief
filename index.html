@@ -1045,6 +1045,28 @@
     }
 
     @media (max-width: 680px) {
+      .roi-calculator-card,
+      .roi-slider-box {
+        padding: 16px;
+      }
+      .roi-nurse-badge {
+        max-width: 100%;
+        font-size: 1rem;
+        border-radius: 10px;
+      }
+      .roi-ticks {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .roi-tick-btn {
+        min-width: 0;
+        min-height: 44px;
+        padding: 6px 8px;
+        border-radius: 10px;
+        line-height: 1.3;
+      }
       .roi-outputs-grid {
         grid-template-columns: 1fr;
       }
