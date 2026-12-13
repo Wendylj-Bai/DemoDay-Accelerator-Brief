@@ -1412,6 +1412,72 @@
         padding: 34px 20px;
       }
     }
+    /* Product video (Vimeo embed) */
+    #product-video {
+      padding-bottom: 24px;
+    }
+    .video-header {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+    .video-card {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 12px;
+      box-shadow: var(--shadow-elevated);
+    }
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0F172A;
+    }
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .video-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      flex-wrap: wrap;
+      padding: 12px 6px 2px;
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+    }
+    .video-footer-note {
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .video-footer-link {
+      font-weight: 700;
+      color: var(--brand-navy);
+      white-space: nowrap;
+    }
+    .video-footer-link:hover {
+      text-decoration: underline;
+    }
+    @media (max-width: 680px) {
+      .video-header {
+        text-align: left;
+      }
+      .video-card {
+        padding: 8px;
+      }
+      .video-footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1439,6 +1505,7 @@
           </svg>
         </button>
         <div id="brief-nav-items" class="nav-items">
+          <a href="#product-video" class="nav-item">Video</a>
           <a href="#crisis" class="nav-item">The Crisis</a>
           <a href="#workflow" class="nav-item">Workflow</a>
           <a href="#guardrails" class="nav-item">Guardrails</a>
@@ -1466,6 +1533,7 @@
           <a href="https://carenote.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
             Launch Live Prototype (carenote.streamlit.app) →
           </a>
+          <a href="#product-video" class="btn btn-teal btn-lg">Watch 3-Min Video ↓</a>
           <a href="#sandbox" class="btn btn-secondary btn-lg">
             Try a Dictation Sample ↓
           </a>
@@ -1475,6 +1543,34 @@
           <div class="trust-badge"><span class="check">✓</span> 100% Human-in-the-Loop (Non-Diagnostic)</div>
           <div class="trust-badge"><span class="check">✓</span> Source-tagged draft documentation</div>
           <div class="trust-badge"><span class="check">✓</span> Informed by hospice interviews and firsthand workflow observation</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2b. Product Video: 3-minute walkthrough (Vimeo embed) -->
+    <section id="product-video" aria-labelledby="product-video-heading">
+      <div class="container">
+        <div class="section-header video-header">
+          <span class="eyebrow">3-Minute Product Walkthrough</span>
+          <h2 id="product-video-heading">See CareNote AI in Action</h2>
+          <p class="section-lead">
+            Watch a nurse turn a multilingual bedside recap into a source-tagged English draft, resolve VERIFY checks, and hand off the shift, with no EHR integration required.
+          </p>
+        </div>
+        <div class="card video-card">
+          <div class="video-frame">
+            <iframe
+              src="https://player.vimeo.com/video/1254892966?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1"
+              title="CareNote AI 3-Minute Product Walkthrough"
+              loading="lazy"
+              frameborder="0"
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowfullscreen></iframe>
+          </div>
+          <div class="video-footer">
+            <span class="video-footer-note">DEMO — SYNTHETIC DATA ONLY • Standalone bedside workflow (no EHR integration required)</span>
+            <a href="https://vimeo.com/1254892966" target="_blank" rel="noopener noreferrer" class="video-footer-link">Open on Vimeo ↗</a>
+          </div>
         </div>
       </div>
     </section>
