@@ -7,7 +7,7 @@
   <meta name="description" content="Ambient, multilingual bedside voice-to-structured-chart assistant built for U.S. hospice and home-health nurses." />
   <style>
     :root {
-      --bg-canvas: #F4F8F7;
+      --bg-canvas: #F7FAF9;
       --bg-surface: #FFFFFF;
       --border-light: #E2E8F0;
       --border-med: #CBD5E1;
@@ -18,8 +18,8 @@
 
       --brand-navy: #0F766E;
       --brand-navy-hover: #115E59;
-      --brand-teal: #047857;
-      --brand-teal-hover: #065F46;
+      --brand-teal: #2E7D63;
+      --brand-teal-hover: #24644F;
 
       --sky-bg: #CCFBF1;
       --sky-text: #115E59;
@@ -1505,6 +1505,147 @@
       .hero-actions .btn { width: 100%; white-space: normal; }
       .trust-strip { gap: 8px; }
     }
+
+    /* ===== Redesign: carenote.streamlit.app template ===== */
+    .compliance-strip { background: #0F172A; color: #E2E8F0; text-align: center; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; padding: 7px 16px; line-height: 1.4; }
+    .navbar { box-shadow: 0 1px 0 rgba(15, 23, 42, 0.02); }
+
+    /* Split hero */
+    .hero.hero-split { padding: 56px 0 64px; background: linear-gradient(180deg, #FFFFFF 0%, #F7FAF9 100%); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr); gap: 40px; align-items: center; }
+    .hero-copy { text-align: left; }
+    .hero-pill { display: inline-flex; align-items: center; gap: 8px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: #065F46; background: #ECFDF5; border: 1px solid #A7F3D0; padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; }
+    .hero-pill i { width: 7px; height: 7px; border-radius: 999px; background: #2E7D63; flex: none; }
+    .hero-split h1 { font-size: clamp(2rem, 3.3vw, 2.75rem); margin-bottom: 16px; }
+    .hero-accent { color: #2E7D63; }
+    .hero-split .hero-sub { margin: 0 0 22px; max-width: 600px; font-size: 1.06rem; }
+    .hero-steps-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
+    .hero-steps { list-style: none; display: grid; gap: 10px; margin-bottom: 26px; max-width: 600px; }
+    .hero-step { display: flex; gap: 12px; align-items: flex-start; background: #FFFFFF; border: 1px solid var(--border-light); border-radius: 14px; padding: 12px 16px; box-shadow: var(--shadow-card); }
+    .hero-step p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5; }
+    .hero-step strong { color: var(--text-primary); }
+    .hero-step-n { flex: none; width: 24px; height: 24px; border-radius: 999px; background: #ECFDF5; color: #2E7D63; border: 1px solid #A7F3D0; font-size: 0.78rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .hero-split .hero-actions { justify-content: flex-start; margin-bottom: 0; gap: 12px; }
+    .btn-hero-primary { background: #0F766E; color: #FFFFFF; box-shadow: 0 6px 16px rgba(15, 118, 110, 0.24); }
+    .btn-hero-primary:hover { background: #115E59; transform: translateY(-1px); }
+    .btn-hero-outline { background: #FFFFFF; color: #0F766E; border-color: #0F766E; }
+    .btn-hero-outline:hover { background: #F0FDFA; }
+    .hero-actions .btn-secondary { color: var(--text-secondary); }
+    .hero-split .btn-lg { padding: 12px 17px; font-size: 0.92rem; }
+    .hero-split .hero-actions { gap: 10px; }
+    .nav-cta-short { display: none; }
+    .badge-pill { white-space: nowrap; }
+
+    /* Phone mockup */
+    .hero-visual { position: relative; display: flex; justify-content: center; padding: 8px 0 34px; }
+    .phone { position: relative; width: 304px; border-radius: 48px; padding: 11px; background: linear-gradient(160deg, #1E293B 0%, #0F172A 100%); box-shadow: 0 30px 60px -18px rgba(15, 23, 42, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06) inset; }
+    .phone-island { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: 92px; height: 26px; border-radius: 999px; background: #020617; z-index: 2; }
+    .phone-screen { border-radius: 38px; overflow: hidden; background: radial-gradient(90% 60% at 10% 0%, rgba(209, 250, 229, 0.7) 0%, rgba(209, 250, 229, 0) 60%), #F4F7F6; padding: 14px 14px 16px; font-size: 12px; color: #0F172A; }
+    .ph-status { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; padding: 2px 12px 12px; }
+    .ph-status-ic { display: inline-flex; gap: 3px; }
+    .ph-status-ic i { width: 4px; height: 8px; border-radius: 1px; background: #0F172A; }
+    .ph-status-ic i:nth-child(2) { height: 10px; } .ph-status-ic i:nth-child(3) { height: 12px; }
+    .ph-head { display: flex; align-items: center; justify-content: space-between; margin: 4px 2px 12px; }
+    .ph-brand { display: inline-flex; align-items: center; gap: 7px; }
+    .ph-brand span { display: flex; flex-direction: column; line-height: 1.15; }
+    .ph-brand b { font-size: 13px; font-weight: 800; }
+    .ph-brand small { font-size: 10px; color: #64748B; }
+    .ph-demo { font-size: 9.5px; font-weight: 700; color: #475569; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 999px; padding: 3px 8px; }
+    .ph-next { border-radius: 20px; padding: 13px; color: #FFFFFF; background: radial-gradient(70% 80% at 90% 0%, rgba(186, 230, 253, 0.25) 0%, rgba(186, 230, 253, 0) 60%), linear-gradient(150deg, #2B8A6B 0%, #1F6B53 55%, #164E3D 100%); box-shadow: 0 12px 24px -10px rgba(22, 78, 61, 0.6); }
+    .ph-next-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .ph-next-tag { font-size: 9.5px; font-weight: 800; letter-spacing: 0.1em; opacity: 0.9; }
+    .ph-ready { display: inline-flex; align-items: center; gap: 5px; font-size: 9.5px; font-weight: 700; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.25); padding: 2px 8px; border-radius: 999px; }
+    .ph-ready i { width: 6px; height: 6px; border-radius: 999px; background: #6EE7B7; }
+    .ph-next-who { display: flex; gap: 9px; align-items: center; margin-bottom: 12px; }
+    .ph-av { width: 34px; height: 34px; border-radius: 999px; background: rgba(255, 255, 255, 0.18); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; flex: none; }
+    .ph-next-who span { display: flex; flex-direction: column; line-height: 1.25; }
+    .ph-next-who b { font-size: 13px; }
+    .ph-next-who small { font-size: 10px; opacity: 0.82; }
+    .ph-cta { display: flex; align-items: center; justify-content: center; gap: 7px; background: #FFFFFF; color: #1F6B53; font-weight: 800; font-size: 12.5px; border-radius: 13px; padding: 10px; }
+    .ph-lang { display: inline-flex; align-items: center; gap: 5px; margin: 10px 0 2px; font-size: 10.5px; font-weight: 700; color: #24644F; background: #ECFDF5; border: 1px solid #D1FAE5; border-radius: 999px; padding: 4px 9px; }
+    .ph-sec { font-size: 11px; font-weight: 800; margin: 10px 2px 7px; }
+    .ph-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .ph-tile { display: flex; flex-direction: column; align-items: center; gap: 5px; background: rgba(255, 255, 255, 0.94); border-radius: 14px; padding: 9px 2px 8px; font-size: 9.5px; font-weight: 700; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05); }
+    .ph-tile i { position: relative; width: 32px; height: 32px; border-radius: 11px; display: grid; place-items: center; }
+    .ph-tile svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .ph-tile i b { position: absolute; top: -4px; right: -5px; min-width: 15px; height: 15px; border-radius: 999px; background: #B45309; color: #FFFFFF; font-size: 8.5px; font-style: normal; display: grid; place-items: center; padding: 0 3px; }
+    .t-mint { background: linear-gradient(145deg, #ECFDF5, #D1FAE5); color: #065F46; }
+    .t-sky { background: linear-gradient(145deg, #F0F9FF, #E0F2FE); color: #075985; }
+    .t-amber { background: linear-gradient(145deg, #FFFBEB, #FEF3C7); color: #92400E; }
+    .t-lav { background: linear-gradient(145deg, #F5F3FF, #EDE9FE); color: #5B21B6; }
+    .ph-visits { background: #FFFFFF; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05); }
+    .ph-visit { display: flex; align-items: center; justify-content: space-between; padding: 9px 11px; }
+    .ph-visit + .ph-visit { border-top: 1px solid #EEF2F6; }
+    .ph-visit span:first-child { display: flex; flex-direction: column; line-height: 1.25; }
+    .ph-visit b { font-size: 11.5px; }
+    .ph-visit small { font-size: 9.5px; color: #64748B; }
+    .ph-verify { font-size: 9px; font-weight: 800; letter-spacing: 0.04em; color: #92400E; background: #FEF3C7; border: 1px solid #FDE68A; border-radius: 999px; padding: 2px 7px; }
+    .ph-chev { color: #94A3B8; font-size: 16px; }
+    .push-float { position: absolute; left: calc(50% - 250px); bottom: 6px; display: flex; align-items: center; gap: 10px; max-width: 290px; background: #FFFFFF; border: 1px solid #CDE7DC; border-radius: 14px; padding: 10px 14px 10px 10px; box-shadow: 0 18px 36px -12px rgba(15, 23, 42, 0.28); z-index: 3; }
+    .push-float-ic { flex: none; width: 32px; height: 32px; border-radius: 10px; background: #ECFDF5; color: #2E7D63; display: grid; place-items: center; }
+    .push-float span:last-child { display: flex; flex-direction: column; line-height: 1.3; }
+    .push-float small { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #2E7D63; }
+    .push-float b { font-size: 0.8rem; color: var(--text-primary); }
+
+    /* Trust pills moved into the governance section */
+    .trust-strip.trust-strip-left { justify-content: flex-start; margin: 4px 0 28px; }
+
+    /* Architecture diagram */
+    .arch { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr) 40px minmax(0, 1fr) 40px minmax(0, 1fr); align-items: stretch; }
+    .arch-zone { --zc: #2E7D63; --zbg: #F0FAF5; --zb: #CDE7DC; background: var(--zbg); border: 1px solid var(--zb); border-radius: 18px; padding: 16px 14px; display: flex; flex-direction: column; min-width: 0; }
+    .arch-zone.z2 { --zc: #0369A1; --zbg: #F2F8FC; --zb: #CFE3F1; }
+    .arch-zone.z3 { --zc: #0F766E; --zbg: #F0F9F8; --zb: #C5E6E2; }
+    .arch-zone.z4 { --zc: #5B4BB7; --zbg: #F6F5FD; --zb: #DCD8F3; }
+    .arch-zone-head { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; }
+    .arch-zone-head b { display: block; font-size: 0.92rem; line-height: 1.25; color: var(--text-primary); }
+    .arch-zone-head small { display: block; font-size: 0.72rem; font-weight: 600; color: var(--zc); }
+    .arch-zone-n { flex: none; width: 28px; height: 28px; border-radius: 9px; background: var(--zc); color: #FFFFFF; font-size: 0.8rem; font-weight: 800; display: grid; place-items: center; }
+    .arch-node { background: #FFFFFF; border: 1px solid var(--zb); border-radius: 12px; padding: 9px 11px; font-size: 0.82rem; font-weight: 600; color: var(--text-primary); line-height: 1.35; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04); overflow-wrap: anywhere; }
+    .arch-node small { display: block; margin-top: 3px; font-size: 0.72rem; font-weight: 500; color: var(--text-muted); }
+    .arch-node code { font-size: 0.9em; background: #EEF2F6; padding: 0 4px; border-radius: 4px; }
+    .arch-node-strong { border-color: var(--zc); box-shadow: 0 0 0 2px color-mix(in srgb, var(--zc) 14%, transparent); }
+    .arch-node-ehr { background: #0F172A; border-color: #0F172A; color: #FFFFFF; }
+    .arch-node-ehr small { color: #A7F3D0; }
+    .arch-down { align-self: center; width: 2px; height: 14px; background: var(--zc); opacity: 0.55; position: relative; margin: 2px 0 6px; }
+    .arch-down::after { content: ""; position: absolute; left: -4px; bottom: -6px; border: 5px solid transparent; border-top-color: var(--zc); }
+    .arch-queues { display: grid; gap: 8px; }
+    .arch-note { margin-top: auto; padding-top: 12px; font-size: 0.72rem; color: var(--text-muted); line-height: 1.45; }
+    .arch-link { position: relative; display: flex; align-items: center; justify-content: center; }
+    .arch-link::before { content: ""; position: absolute; left: 4px; right: 8px; top: 50%; height: 2px; background: repeating-linear-gradient(90deg, #94A3B8 0 6px, transparent 6px 10px); }
+    .arch-link::after { content: ""; position: absolute; right: 0; top: calc(50% - 5px); border: 5px solid transparent; border-left: 7px solid #94A3B8; }
+    .arch-link span { position: absolute; top: calc(50% - 30px); white-space: nowrap; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); writing-mode: vertical-rl; transform: rotate(180deg); top: auto; bottom: calc(50% + 10px); }
+    .arch-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; font-size: 0.78rem; color: var(--text-secondary); }
+    .arch-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .arch-legend i { width: 12px; height: 12px; border-radius: 4px; }
+    .lg-z1 { background: #2E7D63; } .lg-z2 { background: #0369A1; } .lg-z3 { background: #0F766E; } .lg-z4 { background: #5B4BB7; } .lg-ehr { background: #0F172A; }
+
+    /* Closing CTA */
+    .final-cta-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .btn-ghost-white { background: transparent; color: #FFFFFF; border-color: rgba(255, 255, 255, 0.7); }
+    .btn-ghost-white:hover { background: rgba(255, 255, 255, 0.12); }
+
+    @media (max-width: 1100px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero-visual { padding-bottom: 40px; }
+      .arch { grid-template-columns: 1fr; gap: 0; }
+      .arch-link { height: 40px; }
+      .arch-link::before { left: 50%; right: auto; top: 4px; bottom: 8px; width: 2px; height: auto; background: repeating-linear-gradient(180deg, #94A3B8 0 6px, transparent 6px 10px); }
+      .arch-link::after { right: auto; left: calc(50% - 4px); top: auto; bottom: 0; border: 5px solid transparent; border-top: 7px solid #94A3B8; }
+      .arch-link span { writing-mode: horizontal-tb; transform: none; bottom: auto; top: auto; left: calc(50% + 12px); }
+      .arch-queues { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 680px) {
+      .hero.hero-split { padding: 36px 0 44px; }
+      .hero-split .hero-actions { flex-direction: column; align-items: stretch; gap: 10px; }
+      .hero-split .hero-actions .btn { width: 100%; white-space: normal; }
+      .phone { width: 280px; }
+      .push-float { left: 50%; transform: translateX(-50%); bottom: 0; width: calc(100% - 24px); max-width: 320px; }
+      .arch-queues { grid-template-columns: 1fr; }
+      .compliance-strip { font-size: 0.64rem; letter-spacing: 0.05em; }
+      .nav-cta-full { display: none; }
+      .nav-cta-short { display: inline; }
+      .final-cta-actions .btn { width: 100%; white-space: normal; }
+    }
     /* Phase 2: Office Command Center + Browser Push (Luminous Botanical) */
     #phase-2 { background: #FAFDFC; border-top: 1px solid #E3EFEA; border-bottom: 1px solid #E3EFEA; }
     #phase-2 .eyebrow { color: #2E7D63; background: #E3F4EC; }
@@ -1555,6 +1696,8 @@
 <body>
 
   <!-- 1. Sticky Top Navigation Bar -->
+  <div class="compliance-strip" role="note">DEMO: SYNTHETIC DATA ONLY · NO PHI · FOR HOSPICE PILOT &amp; INVESTOR EVALUATION</div>
+
   <header class="navbar">
     <div class="container nav-inner">
       <div class="brand-group">
@@ -1580,13 +1723,13 @@
           <a href="#product-video" class="nav-item">Video</a>
           <a href="#crisis" class="nav-item">The Crisis</a>
           <a href="#workflow" class="nav-item">Workflow</a>
+          <a href="#architecture" class="nav-item">Architecture</a>
           <a href="#phase-2" class="nav-item">EHR Push</a>
-          <a href="#guardrails" class="nav-item">Guardrails</a>
-          <a href="#comparison" class="nav-item">Comparison</a>
-          <a href="#economics" class="nav-item">Unit Economics</a>
+          <a href="#economics" class="nav-item">Calculator</a>
+          <a href="#guardrails" class="nav-item">Trust</a>
         </div>
-        <a href="https://carenote-workspace.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" aria-label="Launch Live App">
-          <span><span class="nav-launch-prefix">Launch </span>Live App →</span>
+        <a href="https://carenote-workspace.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" aria-label="Launch Live Prototype">
+          <span class="nav-cta-full">Launch Live Prototype →</span><span class="nav-cta-short">Live App →</span>
         </a>
       </nav>
     </div>
@@ -1594,34 +1737,109 @@
 
   <main>
     <!-- 2. Hero Section -->
-    <section class="hero">
-      <div class="container hero-inner">
-        <div class="hero-eyebrow">HOSPICE AI · ZERO EHR REPLACEMENT</div>
-        <h1>Faster hospice charting.<br><span class="hero-accent">Seamless handoff to any EHR.</span></h1>
-        <p class="hero-sub">
-          Live multilingual bedside transcribing with zero archived audio and neutral <strong>VERIFY</strong> gates—paired with a desktop Office Command Center and an in-memory Chrome plugin prototype that fills structured EHR fields in one click. The official chart and final sign-off always stay in your agency’s EHR.
-        </p>
+    <section class="hero hero-split">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="hero-pill"><i aria-hidden="true"></i>Hospice Bedside-to-EHR Workspace · Zero EHR Replacement</span>
+          <h1>Faster hospice charting.<br><span class="hero-accent">Seamless handoff to any EHR.</span></h1>
+          <p class="hero-sub">
+            Live multilingual bedside transcribing with zero archived audio and neutral <strong>VERIFY</strong> gates—paired with a desktop Office Command Center and an in-memory Chrome plugin prototype that fills structured EHR fields in one click.
+          </p>
 
-        <div class="hero-actions">
-          <a href="https://carenote-workspace.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-hero-primary">Launch Live Prototype →</a>
-          <a href="#product-video" class="btn btn-lg btn-hero-outline">Watch Product Video ↓</a>
-          <a href="#sandbox" class="btn btn-lg btn-secondary">Try a Dictation Sample ↓</a>
+          <p class="hero-steps-label">Try the live sandbox in 3 steps</p>
+          <ol class="hero-steps">
+            <li class="hero-step">
+              <span class="hero-step-n">1</span>
+              <p><strong>Speak at the bedside (English or any language).</strong> Live transcription with zero archived audio; structured clinical English draft with source tags.</p>
+            </li>
+            <li class="hero-step">
+              <span class="hero-step-n">2</span>
+              <p><strong>Review <span class="p2-verify">[VERIFY]</span> flags &amp; approve.</strong> CareNote blocks approval until every missing detail is checked—never guessing or diagnosing.</p>
+            </li>
+            <li class="hero-step">
+              <span class="hero-step-n">3</span>
+              <p><strong>Office Command Center → 1-click Chrome EHR Push.</strong> Pull approved notes with zero local downloads and populate structured EHR fields while your clinician always clicks Sign.</p>
+            </li>
+          </ol>
+
+          <div class="hero-actions">
+            <a href="https://carenote-workspace.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-hero-primary">Launch Live Prototype →</a>
+            <a href="#product-video" class="btn btn-lg btn-hero-outline">Watch Product Video ↓</a>
+            <a href="#sandbox" class="btn btn-lg btn-secondary">Try Dictation Sample ↓</a>
+          </div>
         </div>
 
-        <div class="trust-strip">
-          <div class="trust-badge"><span class="check">✓</span> 100% Human-in-the-Loop (Non-Diagnostic)</div>
-          <div class="trust-badge"><span class="check">✓</span> Zero Archived Audio &amp; Zero Local Downloads</div>
-          <div class="trust-badge"><span class="check">✓</span> Source-Tagged Clinical Drafts</div>
-          <a href="https://getargosx.com/r/kqdcdrqh" target="_blank" rel="noopener noreferrer" class="trust-badge" style="color: var(--brand-navy); border-color: #99F6E4;"><span class="check">✓</span> ArgosX Scan: 100/100 VibeScore ↗</a>
+        <!-- Phone mockup: CareNote AI mobile bedside home (synthetic) -->
+        <div class="hero-visual" aria-label="CareNote AI mobile bedside app preview with synthetic data">
+          <div class="phone">
+            <div class="phone-island" aria-hidden="true"></div>
+            <div class="phone-screen">
+              <div class="ph-status" aria-hidden="true"><span>9:41</span><span class="ph-status-ic"><i></i><i></i><i></i></span></div>
+              <div class="ph-head">
+                <span class="ph-brand">
+                  <svg width="22" height="22" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                    <polygon points="18,3 25,7 25,15 18,19 11,15 11,7" fill="#A7F3D0" stroke="#0F172A" stroke-width="1.4"/>
+                    <polygon points="11,15 18,19 18,27 11,31 4,27 4,19" fill="#BFDBFE" stroke="#0F172A" stroke-width="1.4"/>
+                    <polygon points="25,15 32,19 32,27 25,31 18,27 18,19" fill="#FDE68A" stroke="#0F172A" stroke-width="1.4"/>
+                    <polygon points="18,19 25,23 25,31 18,35 11,31 11,23" fill="#C7D2FE" stroke="#0F172A" stroke-width="1.4"/>
+                  </svg>
+                  <span><b>CareNote AI</b><small>Today · 3 visits</small></span>
+                </span>
+                <span class="ph-demo">Synthetic demo</span>
+              </div>
+
+              <div class="ph-next">
+                <div class="ph-next-row"><span class="ph-next-tag">UP NEXT</span><span class="ph-ready"><i></i>Auto-EN Ready</span></div>
+                <div class="ph-next-who">
+                  <span class="ph-av">TP</span>
+                  <span><b>Test Patient 1 (TP-0001)</b><small>Home · Routine RN visit</small></span>
+                </div>
+                <div class="ph-cta">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg>
+                  Start Bedside Note
+                </div>
+              </div>
+
+              <span class="ph-lang">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+                Multi-Language Auto-Detect
+              </span>
+
+              <p class="ph-sec">Quick actions</p>
+              <div class="ph-tiles">
+                <span class="ph-tile"><i class="t-mint"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg></i>Dictate</span>
+                <span class="ph-tile"><i class="t-sky"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 2h6v4H9zM9 12h6M9 16h4"/></svg></i>Intake</span>
+                <span class="ph-tile"><i class="t-amber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><b>2</b></i>Supplies</span>
+                <span class="ph-tile"><i class="t-lav"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg></i>Patients</span>
+              </div>
+
+              <p class="ph-sec">Today’s visits</p>
+              <div class="ph-visits">
+                <div class="ph-visit"><span><b>Test Patient 2</b><small>TP-0002 · Draft ready</small></span><span class="ph-verify">VERIFY</span></div>
+                <div class="ph-visit"><span><b>Test Patient 3</b><small>TP-0003 · Due 2:30 PM</small></span><span class="ph-chev">›</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="push-float" role="note">
+            <span class="push-float-ic" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-3a2 2 0 0 1-2-2V2"/><path d="M9 18a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7l4 4v10a2 2 0 0 1-2 2Z"/><path d="M3 7.6v12.8A1.6 1.6 0 0 0 4.6 22h9.8"/></svg>
+            </span>
+            <span>
+              <small>CareNote Push Chrome Plugin</small>
+              <b>✓ 8 of 8 EHR fields populated · Human-Only Sign</b>
+            </span>
+          </div>
         </div>
       </div>
     </section>
+
 
     <!-- 2b. Product Video: 3-minute walkthrough (Vimeo embed) -->
     <section id="product-video" aria-labelledby="product-video-heading">
       <div class="container">
         <div class="section-header video-header">
-          <span class="eyebrow">3-Minute Product Walkthrough</span>
+          <span class="eyebrow">Product Walkthrough</span>
           <h2 id="product-video-heading">See CareNote AI in Action</h2>
           <p class="section-lead">
             Watch a nurse turn a multilingual bedside recap into a source-tagged English draft, resolve VERIFY checks, and hand off the shift, with no EHR integration required.
@@ -1640,6 +1858,48 @@
           <div class="video-footer">
             <span class="video-footer-note">DEMO — SYNTHETIC DATA ONLY • Standalone bedside workflow (no EHR integration required)</span>
             <a href="https://vimeo.com/1254892966" target="_blank" rel="noopener noreferrer" class="video-footer-link">Open on Vimeo ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2c. Interactive bedside dictation sample -->
+    <section id="sandbox" style="padding-top: 24px;">
+      <div class="container">
+        <div class="sandbox-card">
+          <div class="sandbox-top">
+            <div>
+              <span class="eyebrow" style="margin-bottom: 6px;">Interactive Multilingual Demo Prompts</span>
+              <h3 style="font-size: 1.25rem; font-weight: 800;">Copy Sample Multilingual Bedside Dictation</h3>
+              <p style="font-size: 0.88rem; color: var(--text-secondary);">
+                Choose a synthetic Taglish or Spanish/Spanglish sample. The examples below illustrate what a nurse would review. Copy the text to try it in the Streamlit demo workspace.
+              </p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <div class="tab-buttons" role="tablist" aria-label="Sample Dictation Language">
+                <button type="button" class="tab-btn active" id="sampleTabTaglish" role="tab" aria-selected="true" onclick="switchSampleLang('taglish', this)">
+                  Taglish
+                </button>
+                <button type="button" class="tab-btn" id="sampleTabSpanish" role="tab" aria-selected="false" onclick="switchSampleLang('spanish', this)">
+                  Spanish / Spanglish
+                </button>
+              </div>
+              <button type="button" id="copySampleBtn" class="btn btn-teal" onclick="copySampleDictation()">
+                Copy Sample Text
+              </button>
+            </div>
+          </div>
+
+          <div id="sampleDictationText" class="sample-quote-box">
+            "Visited synthetic Test Patient 1 at home. Daughter reports poor appetite today, only took half a cup of lugaw, pero walang shortness of breath. Pain is 6 out of 10 on lower back, though patient currently appears comfortable resting in bed. Vitals: BP 118/76, HR 82, O2 sat 96% on room air. Also running low on adult briefs and liquid morphine—please reorder before Friday."
+          </div>
+
+          <div id="sampleExtractionPreview" class="extraction-preview">
+            <span class="extract-chip">✓ Taglish → English Translation</span>
+            <span class="extract-chip">✓ Vitals: BP 118/76, HR 82, O2 96%</span>
+            <span class="extract-chip">Reported intake: Half a cup of lugaw</span>
+            <span class="extract-chip">Reported pain: 6/10. Appeared comfortable.</span>
+            <span class="extract-chip">Reported follow-up: Adult briefs &amp; liquid morphine</span>
           </div>
         </div>
       </div>
@@ -1873,6 +2133,80 @@
       </div>
     </section>
 
+    <!-- 4c. System architecture & data flow -->
+    <section id="architecture" aria-labelledby="architecture-heading" style="padding-top: 24px;">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">System Architecture · Data Flow</span>
+          <h2 id="architecture-heading">How a Note Moves from Bedside to the Agency EHR</h2>
+          <p class="section-lead">
+            Four zones, one direction of travel. Each zone hands off only nurse-approved content, nothing is saved to a personal device, and the clinician signs inside the agency’s own EHR.
+          </p>
+        </div>
+
+        <div class="arch" role="img" aria-label="Architecture: Zone 1 mobile bedside, to Zone 2 agency cloud workspace, to Zone 3 desktop Office Command Center and Zone 4 CareNote Push Chrome plugin, ending in the agency EHR where the clinician signs.">
+          <!-- Zone 1 -->
+          <div class="arch-zone z1">
+            <div class="arch-zone-head"><span class="arch-zone-n">1</span><div><b>Mobile Bedside</b><small>Field RN</small></div></div>
+            <div class="arch-node">Role-based login</div>
+            <div class="arch-down" aria-hidden="true"></div>
+            <div class="arch-node">Live multilingual transcription<small>Zero archived audio files</small></div>
+            <div class="arch-down" aria-hidden="true"></div>
+            <div class="arch-node">Structured English draft<small><span class="p2-verify">[VERIFY]</span> safety gate</small></div>
+            <div class="arch-down" aria-hidden="true"></div>
+            <div class="arch-node arch-node-strong">RN attestation &amp; approval</div>
+          </div>
+
+          <div class="arch-link" aria-hidden="true"><span>approved note</span></div>
+
+          <!-- Zone 2 -->
+          <div class="arch-zone z2">
+            <div class="arch-zone-head"><span class="arch-zone-n">2</span><div><b>Agency Cloud Workspace</b><small>Handoff hub</small></div></div>
+            <div class="arch-node arch-node-strong">Cloud handoff<small>Approved notes only</small></div>
+            <div class="arch-down" aria-hidden="true"></div>
+            <div class="arch-node">Zero local PDF / Excel downloads</div>
+            <p class="arch-note">Public demo: synthetic data. Production pilots planned on BAA-covered, encrypted infrastructure with MFA.</p>
+          </div>
+
+          <div class="arch-link" aria-hidden="true"><span>cloud pull</span></div>
+
+          <!-- Zone 3 -->
+          <div class="arch-zone z3">
+            <div class="arch-zone-head"><span class="arch-zone-n">3</span><div><b>Desktop Office Command Center</b><small>Wider than 768px · Office Admin</small></div></div>
+            <div class="arch-queues">
+              <div class="arch-node">Approved Notes</div>
+              <div class="arch-node">Nurse Schedules</div>
+              <div class="arch-node">Supplies &amp; Refills</div>
+              <div class="arch-node">Append-Only Audit Log</div>
+            </div>
+            <p class="arch-note">4 operational queues for agency staff.</p>
+          </div>
+
+          <div class="arch-link" aria-hidden="true"><span>1-click push</span></div>
+
+          <!-- Zone 4 -->
+          <div class="arch-zone z4">
+            <div class="arch-zone-head"><span class="arch-zone-n">4</span><div><b>CareNote Push Chrome Plugin</b><small>Phase 2 Working Prototype</small></div></div>
+            <div class="arch-node">In-memory side panel<small>Zero localStorage, cookies or Downloads</small></div>
+            <div class="arch-down" aria-hidden="true"></div>
+            <div class="arch-node">Wrong-Chart Guard</div>
+            <div class="arch-down" aria-hidden="true"></div>
+            <div class="arch-node">Plain-text <code>.value</code> push into EHR fields<small>HospiceMD-style · WellSky-style · Generic · Section Copy fallback</small></div>
+            <div class="arch-down" aria-hidden="true"></div>
+            <div class="arch-node arch-node-ehr">Agency EHR<small>Human-only Sign &amp; Lock</small></div>
+          </div>
+        </div>
+
+        <div class="arch-legend" aria-hidden="true">
+          <span><i class="lg-z1"></i>Field RN</span>
+          <span><i class="lg-z2"></i>Cloud</span>
+          <span><i class="lg-z3"></i>Office desktop</span>
+          <span><i class="lg-z4"></i>Browser plugin (prototype)</span>
+          <span><i class="lg-ehr"></i>Agency EHR (system of record)</span>
+        </div>
+      </div>
+    </section>
+
     <!-- 4b. Phase 2: Desktop Office Command Center + Private CareNote Push Chrome extension -->
     <section id="phase-2" aria-labelledby="phase-2-heading">
       <div class="container">
@@ -1984,6 +2318,12 @@
           <p class="section-lead">
             Designed with clear human-in-the-loop boundaries so hospice operators and compliance officers maintain full clinical authority.
           </p>
+          <div class="trust-strip trust-strip-left">
+          <div class="trust-badge"><span class="check">✓</span> 100% Human-in-the-Loop (Non-Diagnostic)</div>
+          <div class="trust-badge"><span class="check">✓</span> Zero Archived Audio &amp; Zero Local Downloads</div>
+          <div class="trust-badge"><span class="check">✓</span> Source-Tagged Clinical Drafts</div>
+          <a href="https://getargosx.com/r/kqdcdrqh" target="_blank" rel="noopener noreferrer" class="trust-badge" style="color: var(--brand-navy); border-color: #99F6E4;"><span class="check">✓</span> ArgosX Scan: 100/100 VibeScore ↗</a>
+        </div>
         </div>
 
         <div class="gov-grid">
@@ -2254,53 +2594,19 @@
     </section>
 
     <!-- 7. Interactive "Test It Yourself" Sandbox Bridge & Final CTA Banner -->
-    <section id="sandbox" style="padding-top: 24px;">
+
+    <!-- 9. Closing CTA -->
+    <section id="cta" style="padding-top: 24px;">
       <div class="container">
-        <div class="sandbox-card">
-          <div class="sandbox-top">
-            <div>
-              <span class="eyebrow" style="margin-bottom: 6px;">Interactive Multilingual Demo Prompts</span>
-              <h3 style="font-size: 1.25rem; font-weight: 800;">Copy Sample Multilingual Bedside Dictation</h3>
-              <p style="font-size: 0.88rem; color: var(--text-secondary);">
-                Choose a synthetic Taglish or Spanish/Spanglish sample. The examples below illustrate what a nurse would review. Copy the text to try it in the Streamlit demo workspace.
-              </p>
-            </div>
-            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-              <div class="tab-buttons" role="tablist" aria-label="Sample Dictation Language">
-                <button type="button" class="tab-btn active" id="sampleTabTaglish" role="tab" aria-selected="true" onclick="switchSampleLang('taglish', this)">
-                  Taglish
-                </button>
-                <button type="button" class="tab-btn" id="sampleTabSpanish" role="tab" aria-selected="false" onclick="switchSampleLang('spanish', this)">
-                  Spanish / Spanglish
-                </button>
-              </div>
-              <button type="button" id="copySampleBtn" class="btn btn-teal" onclick="copySampleDictation()">
-                Copy Sample Text
-              </button>
-            </div>
-          </div>
-
-          <div id="sampleDictationText" class="sample-quote-box">
-            "Visited synthetic Test Patient 1 at home. Daughter reports poor appetite today, only took half a cup of lugaw, pero walang shortness of breath. Pain is 6 out of 10 on lower back, though patient currently appears comfortable resting in bed. Vitals: BP 118/76, HR 82, O2 sat 96% on room air. Also running low on adult briefs and liquid morphine—please reorder before Friday."
-          </div>
-
-          <div id="sampleExtractionPreview" class="extraction-preview">
-            <span class="extract-chip">✓ Taglish → English Translation</span>
-            <span class="extract-chip">✓ Vitals: BP 118/76, HR 82, O2 96%</span>
-            <span class="extract-chip">Reported intake: Half a cup of lugaw</span>
-            <span class="extract-chip">Reported pain: 6/10. Appeared comfortable.</span>
-            <span class="extract-chip">Reported follow-up: Adult briefs &amp; liquid morphine</span>
-          </div>
-        </div>
-
         <div class="final-cta-banner">
           <h2>Ready to Experience CareNote AI in Action?</h2>
           <p>
             Test the live prototype using synthetic patient data—explore bedside dictation, structured intake/routine views, and source-tagged clinical narratives.
           </p>
-          <a href="https://carenote-workspace.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn btn-white btn-lg">
-            Open Live Prototype (carenote-workspace.streamlit.app) →
-          </a>
+          <div class="final-cta-actions">
+            <a href="https://carenote-workspace.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn btn-white btn-lg">Launch Live Prototype →</a>
+            <a href="https://www.linkedin.com/in/wendyljaca/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-white btn-lg">Book a Demo Today</a>
+          </div>
         </div>
       </div>
     </section>
