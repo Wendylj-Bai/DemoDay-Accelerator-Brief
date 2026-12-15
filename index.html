@@ -871,6 +871,30 @@
       color: var(--text-secondary);
     }
 
+    /* Stats polish: logo tints (indigo, blue, mint, teal) fading to white */
+    .kpi-card { position: relative; overflow: hidden; justify-content: flex-start; gap: 14px; background: linear-gradient(180deg, var(--k-tint) 0%, #FFFFFF 58%); border-color: var(--k-edge); }
+    .kpi-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--k-ink), var(--k-edge)); }
+    .kpi-card:nth-child(1) { --k-tint: #EEF2FF; --k-edge: #C7D2FE; --k-ink: #4338CA; }
+    .kpi-card:nth-child(2) { --k-tint: #EFF6FF; --k-edge: #BFDBFE; --k-ink: #1D4ED8; }
+    .kpi-card:nth-child(3) { --k-tint: #ECFDF5; --k-edge: #A7F3D0; --k-ink: #2E7D63; }
+    .kpi-card:nth-child(4) { --k-tint: #F0FDFA; --k-edge: #99F6E4; --k-ink: #0F766E; }
+    .kpi-card .kpi-tag { background: #FFFFFF; color: var(--k-ink); border: 1px solid var(--k-edge); }
+    .kpi-card .kpi-number { color: var(--k-ink); font-size: 2.35rem; }
+    .kpi-card .kpi-desc { border-top: 1px dashed var(--k-edge); padding-top: 12px; }
+    .market-stat-block { position: relative; overflow: hidden; padding-left: 22px; background: linear-gradient(100deg, var(--m-tint) 0%, #FFFFFF 70%); border-color: var(--m-edge); }
+    .market-stat-block::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--m-ink); }
+    .market-stat-block:nth-of-type(1) { --m-tint: #EEF2FF; --m-edge: #C7D2FE; --m-ink: #4338CA; }
+    .market-stat-block:nth-of-type(2) { --m-tint: #EFF6FF; --m-edge: #BFDBFE; --m-ink: #1D4ED8; }
+    .market-stat-block:nth-of-type(3) { --m-tint: #ECFDF5; --m-edge: #A7F3D0; --m-ink: #2E7D63; }
+    .market-stat-block .market-stat-num { color: var(--m-ink); font-size: 1.5rem; letter-spacing: -0.02em; }
+    .market-stat-block .badge-pill { background: #FFFFFF; color: var(--m-ink); border-color: var(--m-edge); }
+    .state-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: #E2E8F0; margin: 4px 0 10px; }
+    .state-bar span { display: block; height: 100%; }
+    .state-bar .ca { width: 28.7%; background: #4338CA; }
+    .state-bar .tx { width: 15.8%; background: #60A5FA; }
+    .state-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.76rem; color: var(--text-muted); margin: -4px 0 8px; }
+    .state-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+
 
     /* Interactive Agency ROI & Time-Savings Calculator */
     .roi-calculator-card {
@@ -2515,6 +2539,8 @@
                 <span class="market-stat-num">44.5% in Top 2 States</span>
                 <span class="badge-pill">CA + TX Beachhead</span>
               </div>
+              <div class="state-bar" role="img" aria-label="California 28.7% and Texas 15.8% of U.S. hospices"><span class="ca"></span><span class="tx"></span></div>
+              <div class="state-legend" aria-hidden="true"><span><i style="background:#4338CA"></i>California 28.7%</span><span><i style="background:#60A5FA"></i>Texas 15.8%</span><span><i style="background:#E2E8F0"></i>Rest of U.S.</span></div>
               <p class="market-stat-desc"><strong>1,913</strong> hospices in California (28.7%) + <strong>1,053</strong> in Texas (15.8%) represent nearly half of the entire U.S. market.</p>
             </div>
 
