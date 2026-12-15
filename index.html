@@ -1492,6 +1492,19 @@
       }
     }
   
+
+    /* Hero CTA hierarchy: one solid emerald primary, one outlined, one subtle */
+    .hero-accent { color: #2E7D63; }
+    .btn-hero-primary { background: #2E7D63; color: #FFFFFF; box-shadow: 0 6px 16px rgba(46, 125, 99, 0.24); }
+    .btn-hero-primary:hover { background: #24644F; transform: translateY(-1px); }
+    .btn-hero-outline { background: #FFFFFF; color: #2E7D63; border-color: #2E7D63; }
+    .btn-hero-outline:hover { background: #EEF7F3; }
+    .hero-actions .btn-secondary { color: var(--text-secondary); }
+    @media (max-width: 680px) {
+      .hero-actions { flex-direction: column; align-items: stretch; gap: 10px; }
+      .hero-actions .btn { width: 100%; white-space: normal; }
+      .trust-strip { gap: 8px; }
+    }
     /* Phase 2: Office Command Center + Browser Push (Luminous Botanical) */
     #phase-2 { background: #FAFDFC; border-top: 1px solid #E3EFEA; border-bottom: 1px solid #E3EFEA; }
     #phase-2 .eyebrow { color: #2E7D63; background: #E3F4EC; }
@@ -1567,7 +1580,7 @@
           <a href="#product-video" class="nav-item">Video</a>
           <a href="#crisis" class="nav-item">The Crisis</a>
           <a href="#workflow" class="nav-item">Workflow</a>
-          <a href="#phase-2" class="nav-item">Phase 2</a>
+          <a href="#phase-2" class="nav-item">EHR Push</a>
           <a href="#guardrails" class="nav-item">Guardrails</a>
           <a href="#comparison" class="nav-item">Comparison</a>
           <a href="#economics" class="nav-item">Unit Economics</a>
@@ -1583,26 +1596,22 @@
     <!-- 2. Hero Section -->
     <section class="hero">
       <div class="container hero-inner">
-        <div class="hero-eyebrow">U.S. HOSPICE &amp; HOME-HEALTH WORKFLOW AUTOMATION</div>
-        <h1>Less retyping after hospice visits.<br><span style="color: #0F766E;">Clearer notes for the nurse who takes over.</span></h1>
+        <div class="hero-eyebrow">HOSPICE AI · ZERO EHR REPLACEMENT</div>
+        <h1>Faster hospice charting.<br><span class="hero-accent">Seamless handoff to any EHR.</span></h1>
         <p class="hero-sub">
-          Speak, type, or paste bedside observations in English or another language, including an interpreter-assisted recap. CareNote AI turns them into structured fields and a source-tagged English draft, with neutral <strong>VERIFY</strong> flags for missing details. Polish, edit, and approve the note, then check visit history and open supply or refill requests. The official chart stays in your agency’s EHR.
+          Live multilingual bedside transcribing with zero archived audio and neutral <strong>VERIFY</strong> gates—paired with a desktop Office Command Center and an in-memory Chrome plugin prototype that fills structured EHR fields in one click. The official chart and final sign-off always stay in your agency’s EHR.
         </p>
 
         <div class="hero-actions">
-          <a href="https://carenote-workspace.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
-            Launch Live Prototype (carenote-workspace.streamlit.app) →
-          </a>
-          <a href="#product-video" class="btn btn-teal btn-lg">Watch 3-Min Video ↓</a>
-          <a href="#sandbox" class="btn btn-secondary btn-lg">
-            Try a Dictation Sample ↓
-          </a>
+          <a href="https://carenote-workspace.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-hero-primary">Launch Live Prototype →</a>
+          <a href="#product-video" class="btn btn-lg btn-hero-outline">Watch Product Video ↓</a>
+          <a href="#sandbox" class="btn btn-lg btn-secondary">Try a Dictation Sample ↓</a>
         </div>
 
         <div class="trust-strip">
           <div class="trust-badge"><span class="check">✓</span> 100% Human-in-the-Loop (Non-Diagnostic)</div>
-          <div class="trust-badge"><span class="check">✓</span> Source-tagged draft documentation</div>
-          <div class="trust-badge"><span class="check">✓</span> Informed by hospice interviews and firsthand workflow observation</div>
+          <div class="trust-badge"><span class="check">✓</span> Zero Archived Audio &amp; Zero Local Downloads</div>
+          <div class="trust-badge"><span class="check">✓</span> Source-Tagged Clinical Drafts</div>
           <a href="https://getargosx.com/r/kqdcdrqh" target="_blank" rel="noopener noreferrer" class="trust-badge" style="color: var(--brand-navy); border-color: #99F6E4;"><span class="check">✓</span> ArgosX Scan: 100/100 VibeScore ↗</a>
         </div>
       </div>
