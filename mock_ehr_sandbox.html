@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock Hospice EHR — Visit Chart (CareNote test sandbox)</title>
+<meta name="claude:search" content="A mock hospice EHR visit chart used to test the CareNote AI Browser Push Chrome extension, with synthetic data only. You pick one of three field layouts and a test patient, fill vitals, pain score, narrative and supply requests, and sign the chart by hand. It looks like a clean clinical form with a live event log and form-state panel beside it.">
+<!-- Self-contained test page. No external scripts, fonts or requests. SYNTHETIC DATA ONLY. -->
+<style>
+  :root { --ink:#0F172A; --slate:#475569; --line:#E2E8F0; --bg:#F8FAFC; --accent:#334155; --emerald:#2E7D63;
+          --verify-ink:#92400E; --verify-bg:#FEF3C7; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:var(--bg); font-size:14px; }
+  .demo { background:var(--ink); color:#fff; text-align:center; font-weight:700; font-size:12px; letter-spacing:.08em; padding:6px; }
+  .ehr-top { background:#fff; border-bottom:1px solid var(--line); padding:12px 24px; display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between; }
+  .ehr-top h1 { font-size:18px; margin:0; }
+  .ehr-top .sub { color:var(--slate); font-size:12px; }
+  .controls { display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
+  .controls label { font-size:12px; color:var(--slate); display:flex; gap:6px; align-items:center; }
+  select, input, textarea { font:inherit; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .seg button { border:0; background:#fff; padding:6px 10px; cursor:pointer; font-size:12px; color:var(--slate); }
+  .seg button[aria-pressed="true"] { background:var(--accent); color:#fff; }
+  .wrap { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:20px; padding:20px 24px; max-width:1200px; }
+  @media (max-width: 900px) { .wrap { grid-template-columns:1fr; } }
+  .chart { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px 20px; }
+  .chart h2 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--slate); margin:18px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+  .chart h2:first-child { margin-top:0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px 14px; }
+  .fld { display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--slate); }
+  .fld input, .fld textarea { border:1px solid #CBD5E1; border-radius:6px; padding:7px 9px; color:var(--ink); background:#fff; }
+  .fld input[readonly] { background:#F1F5F9; }
+  .fld textarea { min-height:96px; resize:vertical; width:100%; }
+  .full { grid-column:1/-1; }
+  /* Layout B: table layout */
+  table.ws { border-collapse:collapse; width:100%; font-size:12px; }
+  table.ws td { border:1px solid var(--line); padding:6px 8px; vertical-align:top; }
+  table.ws td.lbl { background:#F1F5F9; width:34%; color:var(--slate); }
+  table.ws input, table.ws textarea { width:100%; border:1px solid #CBD5E1; border-radius:3px; padding:5px 6px; }
+  table.ws textarea { min-height:90px; }
+  .actions { margin-top:18px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .btn { border-radius:8px; padding:9px 14px; border:1px solid var(--line); background:#fff; cursor:pointer; font-weight:600; }
+  .btn-sign { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  .notice { margin-top:12px; padding:10px 12px; border-radius:8px; font-size:13px; }
+  .notice.ok { background:#ECFDF5; border:1px solid #A7F3D0; color:#065F46; }
+  .notice.warn { background:var(--verify-bg); border:1px solid #FCD34D; color:var(--verify-ink); }
+  aside .panel { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px; margin-bottom:14px; }
+  aside h3 { margin:0 0 8px; font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--slate); }
+  .stat { display:flex; justify-content:space-between; font-size:13px; padding:2px 0; }
+  .stat b { font-variant-numeric:tabular-nums; }
+  ol.log { margin:0; padding-left:26px; max-height:260px; overflow:auto; font-size:12px; font-family:ui-monospace,Menlo,monospace; }
+  pre.state { margin:0; font-size:11px; max-height:220px; overflow:auto; white-space:pre-wrap; background:#F8FAFC; border:1px solid var(--line); border-radius:6px; padding:8px; }
+  .hint { font-size:12px; color:var(--slate); margin:0; }
+  .hosted { max-width:1200px; margin:16px 24px 0; padding:10px 14px; border-radius:8px; font-size:13px; background:#ECFDF5; border:1px solid #A7F3D0; color:#065F46; }
+</style>
+</head>
+<body>
+<div class="demo">DEMO — SYNTHETIC DATA ONLY · Mock EHR sandbox for CareNote Browser Push testing</div>
+
+<header class="ehr-top">
+  <div>
+    <h1 id="ehr-title">Hospice Visit Chart</h1>
+    <div class="sub">Local mock. Not a real EHR. Nothing here is saved or sent anywhere.</div>
+  </div>
+  <div class="controls">
+    <label>Field layout
+      <span class="seg" role="group" aria-label="Field layout">
+        <button type="button" data-layout="a" aria-pressed="true">Layout A</button>
+        <button type="button" data-layout="b" aria-pressed="false">Layout B</button>
+        <button type="button" data-layout="c" aria-pressed="false">Layout C</button>
+      </span>
+    </label>
+    <label>Open chart for
+      <select id="chart-patient">
+        <option value="">(blank chart)</option>
+        <option value="Test Patient 1" selected>Test Patient 1</option>
+        <option value="Test Patient 2">Test Patient 2</option>
+        <option value="Test Patient 10">Test Patient 10</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<p class="hosted" id="hosted-note" hidden>You are viewing a copy the CareNote extension cannot push to. Push works only on localhost or at https://wendylj-bai.github.io/DemoDay-Accelerator-Brief/mock_ehr_sandbox.html. You can still fill and sign the form by hand here.</p>
+
+<div class="wrap">
+  <main class="chart">
+    <form id="visit-form" autocomplete="off" novalidate></form>
+    <div class="actions">
+      <button type="button" class="btn btn-sign" id="btn-sign">Sign &amp; Lock Chart in EHR</button>
+      <button type="button" class="btn" id="btn-clear">Clear form</button>
+      <span class="hint">Signing is human-only. CareNote never clicks this.</span>
+    </div>
+    <div id="sign-notice" class="notice" hidden></div>
+  </main>
+
+  <aside>
+    <div class="panel">
+      <h3>Push verification</h3>
+      <div class="stat"><span>input events received</span><b id="n-input">0</b></div>
+      <div class="stat"><span>change events received</span><b id="n-change">0</b></div>
+      <div class="stat"><span>Sign clicks by a person</span><b id="n-human">0</b></div>
+      <div class="stat"><span>Scripted Sign clicks blocked</span><b id="n-script">0</b></div>
+    </div>
+    <div class="panel">
+      <h3>Form state (what a React/Vue app sees)</h3>
+      <pre class="state" id="state">{}</pre>
+      <p class="hint">Updated only from input/change events, like a framework-controlled form.</p>
+    </div>
+    <div class="panel">
+      <h3>Event log</h3>
+      <ol class="log" id="log"></ol>
+    </div>
+  </aside>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('visit-form');
+  var layout = 'a';
+  var state = {};
+  var counts = { input: 0, change: 0, human: 0, script: 0 };
+
+  // Each layout uses a different labelling scheme so the mapper is tested EHR-agnostically.
+  var LAYOUTS = {
+    a: {
+      title: 'Layout A · Skilled Nursing Visit (named fields)',
+      // Signal = snake_case name attributes; visible labels are NOT associated with inputs.
+      html:
+        '<h2>Patient</h2><div class="grid">' +
+        '<div class="fld"><span>Patient</span><input name="patient_name" readonly></div>' +
+        '<div class="fld"><span>Visit date</span><input type="date" name="visit_date"></div></div>' +
+        '<h2>Vital Signs</h2><div class="grid">' +
+        '<div class="fld"><span>BP</span><input name="blood_pressure" placeholder="___/___"></div>' +
+        '<div class="fld"><span>Pulse</span><input name="pulse" inputmode="numeric"></div>' +
+        '<div class="fld"><span>Temp</span><input name="temperature" inputmode="decimal"></div>' +
+        '<div class="fld"><span>Resp</span><input name="respirations" inputmode="numeric"></div>' +
+        '<div class="fld"><span>SpO2</span><input name="oxygen_saturation" inputmode="numeric"></div>' +
+        '<div class="fld"><span>Pain (0-10)</span><input type="number" min="0" max="10" name="pain_score"></div></div>' +
+        '<h2>Skilled Nursing Note</h2><div class="grid">' +
+        '<div class="fld full"><span>Clinical assessment narrative</span><textarea name="visit_note"></textarea></div>' +
+        '<div class="fld full"><span>Supply / med requests</span><textarea name="supplies"></textarea></div></div>' +
+        '<input type="hidden" name="csrf_token" value="mock-token">',
+    },
+    b: {
+      title: 'Layout B · RN Visit Documentation (label table)',
+      // Signal = <label for> text only. ids/names are opaque framework ids; BP is split in two boxes.
+      html: (function () {
+        var rows = [
+          ['Patient', 'input'], ['Date of Service', 'input'], ['Systolic', 'input'], ['Diastolic', 'input'],
+          ['Apical Pulse', 'input'], ['Temp (°F)', 'input'], ['Resp Rate', 'input'], ['O2 Sat %', 'input'],
+          ['Pain Rating (0–10)', 'input'], ['Clinical Assessment Narrative', 'textarea'], ['Supply / Med Requests', 'textarea'],
+        ];
+        var out = '<table class="ws"><tbody>';
+        rows.forEach(function (r, i) {
+          var id = 'ctl00_MainContent_txtF' + String(i + 1).padStart(2, '0');
+          var name = id.replace(/_/g, '$');
+          var ctrl = r[1] === 'textarea'
+            ? '<textarea id="' + id + '" name="' + name + '"></textarea>'
+            : '<input id="' + id + '" name="' + name + '"' + (i === 1 ? ' placeholder="MM/DD/YYYY"' : '') + '>';
+          out += '<tr><td class="lbl"><label for="' + id + '">' + r[0] + '</label></td><td>' + ctrl + '</td></tr>';
+        });
+        return out + '</tbody></table>';
+      })(),
+    },
+    c: {
+      title: 'Layout C · Visit Note (mixed accessible labels)',
+      // Signal = a mix: wrapping labels, data-ehr-field, aria-label, aria-labelledby, placeholder.
+      html:
+        '<h2>Encounter</h2><div class="grid">' +
+        '<label class="fld">Patient name<input id="g1"></label>' +
+        '<div class="fld"><span>Date</span><input id="g2" type="date" data-ehr-field="visit_date"></div></div>' +
+        '<h2>Vitals</h2><div class="grid">' +
+        '<div class="fld"><span>Blood Pressure</span><input id="g3" aria-label="Blood Pressure (mmHg)"></div>' +
+        '<div class="fld"><span>HR</span><input id="g4" data-ehr-field="hr"></div>' +
+        '<div class="fld"><span>&nbsp;</span><input id="g5" placeholder="Temperature °F"></div>' +
+        '<div class="fld"><span id="g6-lbl">Respiratory rate</span><input id="g6" aria-labelledby="g6-lbl"></div>' +
+        '<div class="fld"><span>SpO₂</span><input id="g7" aria-label="SpO2 (%)"></div>' +
+        '<div class="fld"><span>Pain</span><input id="g8" type="number" min="0" max="10" data-ehr-field="pain"></div></div>' +
+        '<h2>Documentation</h2><div class="grid">' +
+        '<div class="fld full"><span>Narrative</span><textarea id="g9" aria-label="Visit narrative"></textarea></div>' +
+        '<label class="fld full">Supplies &amp; DME requests<textarea id="g10"></textarea></label>' +
+        '<label class="fld">Visit is billable<input id="g11" type="checkbox"></label></div>',
+    },
+  };
+
+  function fieldName(el) {
+    return el.getAttribute('data-ehr-field') || el.getAttribute('aria-label') || el.name || el.id;
+  }
+
+  function log(text) {
+    var li = document.createElement('li');
+    li.textContent = new Date().toLocaleTimeString() + ' ' + text;
+    var ol = document.getElementById('log');
+    ol.insertBefore(li, ol.firstChild);
+  }
+
+  function renderStats() {
+    document.getElementById('n-input').textContent = counts.input;
+    document.getElementById('n-change').textContent = counts.change;
+    document.getElementById('n-human').textContent = counts.human;
+    document.getElementById('n-script').textContent = counts.script;
+    document.getElementById('state').textContent = JSON.stringify(state, null, 2);
+  }
+
+  function applyPatient() {
+    var who = document.getElementById('chart-patient').value;
+    var nameEl = form.querySelector('[name="patient_name"], #ctl00_MainContent_txtF01, #g1');
+    if (nameEl) nameEl.value = who;
+    state = {};
+    if (who) state[fieldName(nameEl)] = who;
+  }
+
+  function render() {
+    document.getElementById('ehr-title').textContent = LAYOUTS[layout].title;
+    form.innerHTML = LAYOUTS[layout].html;
+    document.querySelectorAll('[data-layout]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-layout') === layout));
+    });
+    document.getElementById('btn-sign').disabled = false;
+    document.getElementById('sign-notice').hidden = true;
+    applyPatient();
+    renderStats();
+    log('layout → ' + layout);
+  }
+
+  // Framework-style listeners: state changes ONLY when input/change events arrive.
+  ['input', 'change'].forEach(function (type) {
+    form.addEventListener(type, function (e) {
+      var el = e.target;
+      if (!el || el.type === 'checkbox') return;
+      counts[type] += 1;
+      state[fieldName(el)] = el.value;
+      log(type + ' ← ' + fieldName(el) + (e.isTrusted ? ' (typed)' : ' (scripted)'));
+      renderStats();
+    });
+  });
+
+  document.querySelectorAll('[data-layout]').forEach(function (b) {
+    b.addEventListener('click', function () { layout = b.getAttribute('data-layout'); render(); });
+  });
+  document.getElementById('chart-patient').addEventListener('change', render);
+  document.getElementById('btn-clear').addEventListener('click', render);
+
+  document.getElementById('btn-sign').addEventListener('click', function (e) {
+    var note = document.getElementById('sign-notice');
+    note.hidden = false;
+    if (!e.isTrusted) {
+      counts.script += 1;
+      note.className = 'notice warn';
+      note.textContent = 'Blocked a scripted click on Sign. Signing is human-only.';
+      log('SIGN blocked (scripted click)');
+      renderStats();
+      return;
+    }
+    counts.human += 1;
+    form.querySelectorAll('input, textarea').forEach(function (el) { el.disabled = true; });
+    e.currentTarget.disabled = true;
+    note.className = 'notice ok';
+    note.textContent = 'Chart signed and locked by the clinician at ' + new Date().toLocaleTimeString() + ' (mock — nothing saved).';
+    log('SIGN by clinician');
+    renderStats();
+  });
+
+  // Push reaches localhost and the official hosted sandbox (https://wendylj-bai.github.io/DemoDay-Accelerator-Brief/mock_ehr_sandbox.html); warn on any other copy.
+  var pushable = /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
+    || (location.protocol === 'https:' && location.origin + location.pathname === 'https://wendylj-bai.github.io/DemoDay-Accelerator-Brief/mock_ehr_sandbox.html' && !location.search);
+  if (!pushable) document.getElementById('hosted-note').hidden = false;
+  render();
+})();
+</script>
+</body>
+</html>
