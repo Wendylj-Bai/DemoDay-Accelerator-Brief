@@ -1479,6 +1479,17 @@
       height: 100%;
       border: 0;
     }
+    /* Video: click-to-play poster; returns to the poster when the video ends (no Vimeo end screen) */
+    .cn-vf { background: #FFFFFF; }
+    .cn-vf-poster { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer; background: #FFFFFF center/cover no-repeat; transition: opacity .35s ease; z-index: 2; }
+    .cn-vf-poster.is-hidden { opacity: 0; pointer-events: none; }
+    .cn-vf-pill { position: absolute; right: 3%; bottom: 3.5%; display: inline-flex; align-items: center; gap: 10px; padding: 7px 18px 7px 7px; border-radius: 999px; background: rgba(255,255,255,.97); color: #0F172A; font-weight: 700; font-size: 14px; white-space: nowrap; box-shadow: 0 12px 32px -6px rgba(15,23,42,.38); transition: transform .2s ease; transform-origin: right center; }
+    .cn-vf-poster:hover .cn-vf-pill, .cn-vf-poster:focus-visible .cn-vf-pill { transform: scale(1.05); }
+    .cn-vf-poster:focus-visible { outline: 3px solid var(--brand-navy); outline-offset: -3px; }
+    .cn-vf-dot { width: 32px; height: 32px; border-radius: 999px; background: var(--brand-navy); display: inline-flex; align-items: center; justify-content: center; }
+    .cn-vf-short { display: none; }
+    @media (max-width: 480px) { .cn-vf-long { display: none; } .cn-vf-short { display: inline; } .cn-vf-pill { font-size: 10.5px; gap: 5px; padding: 2px 9px 2px 2px; } .cn-vf-dot { width: 17px; height: 17px; } .cn-vf-dot svg { width: 7px; height: 7px; } }
+    @media (prefers-reduced-motion: reduce) { .cn-vf-poster, .cn-vf-pill { transition: none; } }
     .video-footer {
       display: flex;
       align-items: center;
@@ -1879,14 +1890,10 @@
           </p>
         </div>
         <div class="card video-card">
-          <div class="video-frame">
-            <iframe
-              src="https://player.vimeo.com/video/1254892966?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1"
-              title="CareNote AI Product Walkthrough (1:47)"
-              loading="lazy"
-              frameborder="0"
-              allow="autoplay; fullscreen; picture-in-picture"
-              allowfullscreen></iframe>
+          <div class="video-frame cn-vf" id="cnVideoFacade" data-embed="https://player.vimeo.com/video/1254892966?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1&amp;autoplay=1">
+            <button type="button" class="cn-vf-poster" id="cnVfPoster" aria-label="Play CareNote AI product walkthrough (1:47)" style="background-image:url('https://i.vimeocdn.com/video/2237549200-e05f2bf6f0cda599f39cf571ce68b48e56ec7207721dd15b9ea6ab152ecc6283-d_1280?region=us')">
+              <span class="cn-vf-pill"><span class="cn-vf-dot" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#FFFFFF"/></svg></span><span class="cn-vf-long">Watch Product Explainer · 1:47</span><span class="cn-vf-short" aria-hidden="true">Watch · 1:47</span></span>
+            </button>
           </div>
           <div class="video-footer">
             <span class="video-footer-note">DEMO — SYNTHETIC DATA ONLY • Standalone bedside workflow (no EHR integration required)</span>
@@ -2883,5 +2890,34 @@
       }, 2200);
     }
   </script>
+<script src="https://player.vimeo.com/api/player.js"></script>
+<script>
+(function () {
+  var box = document.getElementById('cnVideoFacade');
+  var poster = document.getElementById('cnVfPoster');
+  if (!box || !poster) return;
+  var current = null;
+  function backToPoster() {
+    var old = current; current = null;
+    poster.classList.remove('is-hidden');
+    poster.focus({ preventScroll: true });
+    setTimeout(function () { if (old && old.parentNode) old.parentNode.removeChild(old); }, 380);
+  }
+  poster.addEventListener('click', function () {
+    if (current) return;
+    var iframe = document.createElement('iframe');
+    iframe.src = box.getAttribute('data-embed');
+    iframe.title = 'CareNote AI Product Walkthrough (1:47)';
+    iframe.allow = 'autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media';
+    iframe.setAttribute('allowfullscreen', '');
+    box.insertBefore(iframe, poster);
+    current = iframe;
+    poster.classList.add('is-hidden');
+    if (window.Vimeo && window.Vimeo.Player) {
+      new Vimeo.Player(iframe).on('ended', backToPoster);
+    }
+  });
+})();
+</script>
 </body>
 </html>
